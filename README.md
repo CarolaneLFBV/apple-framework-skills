@@ -48,6 +48,12 @@ They work with any agent that supports the [Agent Skills](https://agentskills.io
 | [`vision-whats-new-27`](skills/sensors-and-media/vision-whats-new-27) | Vision in the 27 SDKs: iterative segmentation from a tap, box or scribble, downloadable models, `OCRTool` and `BarcodeReaderTool` for Foundation Models, watchOS 27, `CVReadOnlyPixelBuffer` masks. |
 | [`photokit-specialist`](skills/sensors-and-media/photokit-specialist) | Photos and PhotosUI: picker first, add-only and limited access, fetching and thumbnails, change observation, saving and content editing, ratings and captions (27), background resource upload extensions, Swift 6 isolation. |
 
+### UI
+
+| Skill | Covers |
+| --- | --- |
+| [`swift-charts-specialist`](skills/ui/swift-charts-specialist) | Swift Charts: marks and data, axes, scales and legends, selection and scrolling, vectorized and function plots, 3D charts, accessibility, honest charts, iOS 27 notes (TN3211). |
+
 Each framework has a specialist skill and, when the latest SDK changed it, a whats-new skill. The two point to each other: the specialist handles version-independent questions, the whats-new skill handles the latest SDK's APIs and migrations. Next year, `<framework>-whats-new-28` can be added without touching the specialist.
 
 ### Already covered by Apple
