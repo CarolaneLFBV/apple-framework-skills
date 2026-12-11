@@ -39,6 +39,8 @@ They work with any agent that supports the [Agent Skills](https://agentskills.io
 
 | Skill | Covers |
 | --- | --- |
+| [`healthkit-specialist`](skills/sensors-and-media/healthkit-specialist) | HealthKit best practices: authorization and read privacy, queries and statistics (no double counting), units, writing with sync identifiers, workouts on Apple Watch and iPhone (iOS 26), observer queries and background delivery, Guest User, testing. |
+| [`healthkit-whats-new-27`](skills/sensors-and-media/healthkit-whats-new-27) | HealthKit in the 27 SDKs: limited history authorization (30 days) and `earliestAuthorizedSampleDate(for:)`, the research entitlement, heart rate and cycling power workout zones, menopausal state and bleeding after menopause types. |
 | [`mapkit-specialist`](skills/sensors-and-media/mapkit-specialist) | MapKit best practices: SwiftUI `Map` (camera, markers, annotations, overlays, selection), `MKMapView` in UIKit and AppKit, search and type-ahead, geocoding with `MKGeocodingRequest` and `MKReverseGeocodingRequest` (26), map item identifiers and place cards, GeoToolbox `PlaceDescriptor`, directions and Look Around, Swift 6 concurrency, rate limits. No MapKit changes were found in the 27 SDKs. |
 
 Each framework has a specialist skill and, when the latest SDK changed it, a whats-new skill. The two point to each other: the specialist handles version-independent questions, the whats-new skill handles the latest SDK's APIs and migrations. Next year, `<framework>-whats-new-28` can be added without touching the specialist.
