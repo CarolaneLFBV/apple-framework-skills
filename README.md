@@ -53,6 +53,7 @@ They work with any agent that supports the [Agent Skills](https://agentskills.io
 | Skill | Covers |
 | --- | --- |
 | [`uikit-specialist`](skills/ui/uikit-specialist) | UIKit best practices: scene life cycle, view controllers and containment, collection views with compositional layout and diffable data sources, Auto Layout and traits, Observation (`updateProperties()`), Liquid Glass, SwiftUI interop, Swift 6 isolation, testing. |
+| [`uikit-whats-new-27`](skills/ui/uikit-whats-new-27) | UIKit in the 27 SDKs: required scenes and launch screen, Liquid Glass opt-out removed, `canOpenURL` limits, external display scene accessories, orientation per scene, behavior changes, new APIs, iPhone Duo (27.1) arrangements, reserved regions and vertical bars. |
 | [`swift-charts-specialist`](skills/ui/swift-charts-specialist) | Swift Charts: marks and data, axes, scales and legends, selection and scrolling, vectorized and function plots, 3D charts, accessibility, honest charts, iOS 27 notes (TN3211). |
 
 Each framework has a specialist skill and, when the latest SDK changed it, a whats-new skill. The two point to each other: the specialist handles version-independent questions, the whats-new skill handles the latest SDK's APIs and migrations. Next year, `<framework>-whats-new-28` can be added without touching the specialist.
