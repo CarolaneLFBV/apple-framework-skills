@@ -8,18 +8,30 @@ They work with any agent that supports the [Agent Skills](https://agentskills.io
 
 ## Skills
 
+### AI
+
 | Skill | Covers |
 | --- | --- |
-| [`foundation-models-specialist`](skills/foundation-models-specialist) | Foundation Models best practices that do not depend on the OS version: availability, sessions and prompts, guided generation, errors, context window, tool calling, streaming, safety, locales, testing and model updates (iOS/macOS/visionOS 26+) |
-| [`foundation-models-whats-new-27`](skills/foundation-models-whats-new-27) | What changed in the 2026 releases: new error types, Private Cloud Compute, the `LanguageModel` protocol and capabilities, `ContextOptions` and reasoning, image prompts, dynamic profiles, model and platform changes |
-| [`swiftdata-specialist`](skills/swiftdata-specialist) | SwiftData best practices (iOS 17+): models, containers and contexts, queries and predicates, concurrency, migrations, CloudKit sync, persistent history, inheritance, testing and previews |
-| [`swiftdata-whats-new-27`](skills/swiftdata-whats-new-27) | SwiftData in the 2026 releases: sectioned queries, `@Attribute(.codable)`, `ResultsObserver`, `HistoryObserver` |
-| [`core-data-specialist`](skills/core-data-specialist) | Core Data best practices: stack and contexts, concurrency, fetching, batch operations, persistent history, migrations (including staged migration), CloudKit mirroring, model and attributes, testing and debugging. Core Data had no API changes in the 2026 releases, so it has no whats-new skill. |
-| [`cloudkit-specialist`](skills/cloudkit-specialist) | CloudKit best practices: choosing between CKSyncEngine, NSPersistentCloudKitContainer and SwiftData sync, CKSyncEngine, records and zones, change tokens, errors and conflict resolution, subscriptions, sharing (including iOS 26 access requests), accounts and encryption, development vs production environments. CloudKit had no API changes in the 2026 releases, so it has no whats-new skill. |
-| [`storekit-specialist`](skills/storekit-specialist) | StoreKit 2 best practices: transactions and entitlements, purchasing, subscriptions and billing plans, products and paywalls, StoreKit views, offers and offer codes, restoring purchases and AppTransaction, server-side verification, testing, errors. |
-| [`storekit-whats-new-27`](skills/storekit-whats-new-27) | StoreKit changes in the 27 and 27.3 SDKs: offer code redemption rework, multiseat subscriptions (Group Purchases, Volume Purchasing), pricing models, subscription Bundles and Suites, AppTransaction.storeType, new error cases. |
-| [`widgetkit-specialist`](skills/widgetkit-specialist) | WidgetKit best practices: timelines and reload budget, data sharing with the app, static and App Intent configuration, families and layout, tinted and clear rendering modes, interactivity, controls, Smart Stack relevance and push updates, visionOS, testing and debugging. WidgetKit changed little in the 27 SDKs (covered inside the skill), so it has no whats-new skill. |
-| [`activitykit-specialist`](skills/activitykit-specialist) | Live Activities best practices: lifecycle and limits, attributes and content (4 KB, push decoding), Dynamic Island, Lock Screen, StandBy, Apple Watch and CarPlay presentations, ActivityKit push notifications (tokens, push-to-start, channels), interactivity and deep links, testing. The 27 changes (reduced-width Dynamic Island, Mac apps on macOS 27.3) are covered inside the skill. |
+| [`foundation-models-specialist`](skills/ai/foundation-models-specialist) | Foundation Models best practices that do not depend on the OS version: availability, sessions and prompts, guided generation, errors, context window, tool calling, streaming, safety, locales, testing and model updates (iOS/macOS/visionOS 26+) |
+| [`foundation-models-whats-new-27`](skills/ai/foundation-models-whats-new-27) | What changed in the 2026 releases: new error types, Private Cloud Compute, the `LanguageModel` protocol and capabilities, `ContextOptions` and reasoning, image prompts, dynamic profiles, model and platform changes |
+
+### Data and sync
+
+| Skill | Covers |
+| --- | --- |
+| [`swiftdata-specialist`](skills/data-and-sync/swiftdata-specialist) | SwiftData best practices (iOS 17+): models, containers and contexts, queries and predicates, concurrency, migrations, CloudKit sync, persistent history, inheritance, testing and previews |
+| [`swiftdata-whats-new-27`](skills/data-and-sync/swiftdata-whats-new-27) | SwiftData in the 2026 releases: sectioned queries, `@Attribute(.codable)`, `ResultsObserver`, `HistoryObserver` |
+| [`core-data-specialist`](skills/data-and-sync/core-data-specialist) | Core Data best practices: stack and contexts, concurrency, fetching, batch operations, persistent history, migrations (including staged migration), CloudKit mirroring, model and attributes, testing and debugging. Core Data had no API changes in the 2026 releases, so it has no whats-new skill. |
+| [`cloudkit-specialist`](skills/data-and-sync/cloudkit-specialist) | CloudKit best practices: choosing between CKSyncEngine, NSPersistentCloudKitContainer and SwiftData sync, CKSyncEngine, records and zones, change tokens, errors and conflict resolution, subscriptions, sharing (including iOS 26 access requests), accounts and encryption, development vs production environments. CloudKit had no API changes in the 2026 releases, so it has no whats-new skill. |
+
+### Monetization and system
+
+| Skill | Covers |
+| --- | --- |
+| [`storekit-specialist`](skills/monetization-and-system/storekit-specialist) | StoreKit 2 best practices: transactions and entitlements, purchasing, subscriptions and billing plans, products and paywalls, StoreKit views, offers and offer codes, restoring purchases and AppTransaction, server-side verification, testing, errors. |
+| [`storekit-whats-new-27`](skills/monetization-and-system/storekit-whats-new-27) | StoreKit changes in the 27 and 27.3 SDKs: offer code redemption rework, multiseat subscriptions (Group Purchases, Volume Purchasing), pricing models, subscription Bundles and Suites, AppTransaction.storeType, new error cases. |
+| [`widgetkit-specialist`](skills/monetization-and-system/widgetkit-specialist) | WidgetKit best practices: timelines and reload budget, data sharing with the app, static and App Intent configuration, families and layout, tinted and clear rendering modes, interactivity, controls, Smart Stack relevance and push updates, visionOS, testing and debugging. WidgetKit changed little in the 27 SDKs (covered inside the skill), so it has no whats-new skill. |
+| [`activitykit-specialist`](skills/monetization-and-system/activitykit-specialist) | Live Activities best practices: lifecycle and limits, attributes and content (4 KB, push decoding), Dynamic Island, Lock Screen, StandBy, Apple Watch and CarPlay presentations, ActivityKit push notifications (tokens, push-to-start, channels), interactivity and deep links, testing. The 27 changes (reduced-width Dynamic Island, Mac apps on macOS 27.3) are covered inside the skill. |
 
 Each framework has a specialist skill and, when the latest SDK changed it, a whats-new skill. The two point to each other: the specialist handles version-independent questions, the whats-new skill handles the latest SDK's APIs and migrations. Next year, `<framework>-whats-new-28` can be added without touching the specialist.
 
@@ -29,27 +41,37 @@ Xcode 27 ships official skills for SwiftUI, App Intents, document-based SwiftUI 
 
 ## Install
 
-Copy the skill folders into your agent's skills directory.
+Skills are grouped by section in this repository (`skills/<section>/<skill>`), but agents expect each skill directly in their skills directory, with no section folder. Copy the skill folders, not the section folders.
 
 **Claude Code, for all projects:**
 
 ```sh
 git clone https://github.com/CarolaneLFBV/apple-framework-skills.git
-cp -R apple-framework-skills/skills/* ~/.claude/skills/
+mkdir -p ~/.claude/skills
+cp -R apple-framework-skills/skills/*/* ~/.claude/skills/
 ```
 
 **Claude Code, for one project:** copy them into `<project>/.claude/skills/` instead.
 
-**Other agents:** copy the folders wherever your agent discovers skills (for example `~/.agents/skills/`).
+**Only one section**, for example data and sync:
+
+```sh
+cp -R apple-framework-skills/skills/data-and-sync/* ~/.claude/skills/
+```
+
+**Other agents:** copy the skill folders (`skills/*/*`) wherever your agent discovers skills (for example `~/.agents/skills/`).
 
 ## Structure
 
 ```
 skills/
-  <skill-name>/
-    SKILL.md          # name, description (the trigger), guardrails, list of references
-    references/       # one topic per file, loaded only when the topic is in play
+  <section>/          # ai, data-and-sync, monetization-and-system, ...
+    <skill-name>/
+      SKILL.md        # name, description (the trigger), guardrails, list of references
+      references/     # one topic per file, loaded only when the topic is in play
 ```
+
+Skill names are unique across sections, so the skills can be installed side by side in one folder.
 
 Each reference states the SDK version it applies to and how to gate newer APIs with `#available` when the deployment target is older.
 
