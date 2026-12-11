@@ -35,6 +35,12 @@ They work with any agent that supports the [Agent Skills](https://agentskills.io
 | [`usernotifications-specialist`](skills/monetization-and-system/usernotifications-specialist) | Notifications best practices: delegate, taps and actions, authorization (provisional, critical, time-sensitive), remote notifications and APNs provider servers, local notifications and triggers, service extensions (attachments, communication notifications), interruption levels and grouping, testing. The 27 changes (`appEntityIdentifiers`) are covered inside the skill. |
 | [`backgroundtasks-specialist`](skills/monetization-and-system/backgroundtasks-specialist) | Background execution best practices: choosing between app refresh, processing, continued processing (iOS 26), background URLSession, silent pushes and `beginBackgroundTask`; registration, isolation and scheduling, expiration and completion, continued processing progress and GPU, testing with the debugger. The 27 changes (`submitTaskRequest` replacing the deprecated `submit`, SwiftUI `processingTask`) are covered inside the skill. |
 
+### Sensors and media
+
+| Skill | Covers |
+| --- | --- |
+| [`mapkit-specialist`](skills/sensors-and-media/mapkit-specialist) | MapKit best practices: SwiftUI `Map` (camera, markers, annotations, overlays, selection), `MKMapView` in UIKit and AppKit, search and type-ahead, geocoding with `MKGeocodingRequest` and `MKReverseGeocodingRequest` (26), map item identifiers and place cards, GeoToolbox `PlaceDescriptor`, directions and Look Around, Swift 6 concurrency, rate limits. No MapKit changes were found in the 27 SDKs. |
+
 Each framework has a specialist skill and, when the latest SDK changed it, a whats-new skill. The two point to each other: the specialist handles version-independent questions, the whats-new skill handles the latest SDK's APIs and migrations. Next year, `<framework>-whats-new-28` can be added without touching the specialist.
 
 ### Already covered by Apple
