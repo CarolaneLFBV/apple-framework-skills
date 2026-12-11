@@ -14,8 +14,9 @@ They work with any agent that supports the [Agent Skills](https://agentskills.io
 | [`foundation-models-whats-new-27`](skills/foundation-models-whats-new-27) | What changed in the 2026 releases: new error types, Private Cloud Compute, the `LanguageModel` protocol and capabilities, `ContextOptions` and reasoning, image prompts, dynamic profiles, model and platform changes |
 | [`swiftdata-specialist`](skills/swiftdata-specialist) | SwiftData best practices (iOS 17+): models, containers and contexts, queries and predicates, concurrency, migrations, CloudKit sync, persistent history, inheritance, testing and previews |
 | [`swiftdata-whats-new-27`](skills/swiftdata-whats-new-27) | SwiftData in the 2026 releases: sectioned queries, `@Attribute(.codable)`, `ResultsObserver`, `HistoryObserver` |
+| [`core-data-specialist`](skills/core-data-specialist) | Core Data best practices: stack and contexts, concurrency, fetching, batch operations, persistent history, migrations (including staged migration), CloudKit mirroring, model and attributes, testing and debugging. Core Data had no API changes in the 2026 releases, so it has no whats-new skill. |
 
-Each framework has two skills that point to each other: the specialist handles version-independent questions, the whats-new skill handles the latest SDK's APIs and migrations. Next year, `<framework>-whats-new-28` can be added without touching the specialist.
+Each framework has a specialist skill and, when the latest SDK changed it, a whats-new skill. The two point to each other: the specialist handles version-independent questions, the whats-new skill handles the latest SDK's APIs and migrations. Next year, `<framework>-whats-new-28` can be added without touching the specialist.
 
 ### Already covered by Apple
 
