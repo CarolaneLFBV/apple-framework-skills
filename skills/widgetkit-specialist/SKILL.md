@@ -7,6 +7,8 @@ This guidance is grounded in Apple's WidgetKit documentation (as of the Xcode 27
 
 WidgetKit changed little in the 27 SDKs, so there is no separate what's-new skill. The changes found in Apple's documentation and release notes: `systemExtraLargePortrait` comes to iOS, iPadOS and macOS 27 (visionOS since 26); `accessoryCircular` and `accessoryRectangular` list visionOS 27 availability; a timeline rendering bug with `@UnionValue` App Intent parameters was fixed; and `WCSession.transferCurrentComplicationUserInfo` now works with WidgetKit complications when the paired iPhone runs iOS 27. Apple's WidgetKit updates page has no 2026 section, so check the SDK for anything newer. See `families-and-layout.md`.
 
+For Live Activities and the Dynamic Island, use the activitykit-specialist skill.
+
 Review widget code following these references, and use them when writing new code. Only load a reference when its topic is actually in play.
 
 When asked to review a whole widget extension, start with `architecture-and-data.md` (how the extension gets its data) and `timelines-and-reloads.md` (when it refreshes), then propose reviewing the remaining areas one at a time. Track a full review as a TODO list.
