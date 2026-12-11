@@ -1,0 +1,58 @@
+# Apple Framework Skills
+
+Agent Skills for Apple frameworks, written in the same shape as the skills Apple ships with Xcode 27: a short `SKILL.md` that routes the agent, and focused reference files that teach the non-obvious traps.
+
+They work with any agent that supports the [Agent Skills](https://agentskills.io) format: Claude Code, the coding agent in Xcode, Codex, Cursor and others.
+
+> These skills are community-written. They are not made or endorsed by Apple. They are grounded in Apple's public documentation as of December 2026 (Xcode 27.2).
+
+## Skills
+
+| Skill | Covers |
+| --- | --- |
+| [`foundation-models-specialist`](skills/foundation-models-specialist) | Foundation Models best practices that do not depend on the OS version: availability, sessions and prompts, guided generation, errors, context window, tool calling, streaming, safety, locales, testing and model updates (iOS/macOS/visionOS 26+) |
+| [`foundation-models-whats-new-27`](skills/foundation-models-whats-new-27) | What changed in the 2026 releases: new error types, Private Cloud Compute, the `LanguageModel` protocol and capabilities, `ContextOptions` and reasoning, image prompts, dynamic profiles, model and platform changes |
+
+The two skills point to each other: the specialist handles version-independent questions, the whats-new skill handles SDK 27 APIs and migrations. Next year, `foundation-models-whats-new-28` can be added without touching the specialist.
+
+## Install
+
+Copy the skill folders into your agent's skills directory.
+
+**Claude Code, for all projects:**
+
+```sh
+git clone https://github.com/CarolaneLFBV/apple-framework-skills.git
+cp -R apple-framework-skills/skills/* ~/.claude/skills/
+```
+
+**Claude Code, for one project:** copy them into `<project>/.claude/skills/` instead.
+
+**Other agents:** copy the folders wherever your agent discovers skills (for example `~/.agents/skills/`).
+
+## Structure
+
+```
+skills/
+  <skill-name>/
+    SKILL.md          # name, description (the trigger), guardrails, list of references
+    references/       # one topic per file, loaded only when the topic is in play
+```
+
+Each reference states the SDK version it applies to and how to gate newer APIs with `#available` when the deployment target is older.
+
+## Contributing
+
+Issues and pull requests are welcome, especially:
+
+- a symbol that does not exist or has the wrong availability (link the Apple documentation page);
+- a trap you hit in a real project that the references do not cover;
+- a request that should have triggered a skill but did not (paste the request).
+
+Every API in a reference must be documented by Apple. Code samples are illustrative: confirm them against your SDK.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+Copyright 2026 Carolane Lefebvre. If you redistribute these skills, modified or not, keep the license and the NOTICE file, and mark the files you changed.
