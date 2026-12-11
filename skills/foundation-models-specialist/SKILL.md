@@ -1,15 +1,15 @@
 ---
 name: foundation-models-specialist
-description: "Best practices for Apple's Foundation Models framework (on-device model, iOS/macOS/visionOS 26+). Consult when writing, reviewing or debugging code that imports FoundationModels, or when working with: SystemLanguageModel availability (deviceNotEligible, appleIntelligenceNotEnabled, modelNotReady), supportsLocale; LanguageModelSession, Instructions, respond, streamResponse, prewarm, concurrentRequests; @Generable, @Guide, GenerationGuide, PartiallyGenerated, DynamicGenerationSchema; Tool, ToolCallError; the 4,096-token context window, tokenCount(for:), exceededContextWindowSize; guardrailViolation, refusal, permissiveContentTransformations; unsupportedLanguageOrLocale; GenerationOptions; prompts across model updates. For iOS 27 APIs (PrivateCloudComputeLanguageModel, LanguageModelError, ContextOptions, image attachments, DynamicProfile), use the foundation-models-whats-new-27 skill instead."
+description: "Best practices for Apple's Foundation Models framework (Apple Intelligence on-device LLM, iOS/macOS/visionOS 26+). Consult when writing, reviewing or debugging code that imports FoundationModels, or when working with: SystemLanguageModel availability (deviceNotEligible, appleIntelligenceNotEnabled, modelNotReady), supportsLocale; LanguageModelSession, Instructions, respond, streamResponse, prewarm, concurrentRequests; @Generable, @Guide, GenerationGuide, PartiallyGenerated, DynamicGenerationSchema; Tool, ToolCallError; context window, contextSize, tokenCount(for:); error handling (GenerationError, LanguageModelError after Xcode 27); guardrailViolation, refusal, permissiveContentTransformations; unsupportedLanguageOrLocale; GenerationOptions; prompts across model updates. For iOS 27 APIs (PrivateCloudComputeLanguageModel, LanguageModelError, ContextOptions, image attachments, DynamicProfile), also load the foundation-models-whats-new-27 skill."
 ---
 
-This guidance is grounded in Apple's Foundation Models documentation. When it conflicts with what you think you know about the framework, follow this guidance. Do not invent APIs, parameters, or enum cases that are not documented in the references below: the framework is recent and changed between SDK 26 and SDK 27, so names recalled from memory are often wrong.
+This guidance is grounded in Apple's Foundation Models documentation. Prefer it over recalled patterns: the framework changed between 26.0, 26.4 and 27. Do not invent APIs, parameters, or enum cases that are not documented in the references below: the framework is recent and changed between SDK 26 and SDK 27, so names recalled from memory are often wrong.
 
 Review Foundation Models code following these references, and use them when writing new code. Only load a reference when its topic is actually in play: these files teach the non-obvious traps, not how the framework works in general.
 
 When asked to review a whole codebase, first locate every `import FoundationModels`, list the features that call the model, and propose reviewing them one at a time. Track a full review as a TODO list.
 
-The on-device model is small: it has a 4,096-token context window and limited reasoning. Design every feature so that the app still works when the model is unavailable, refuses, or fails.
+The on-device model is small: its context window is 4K tokens on 26.x and 4K to 8K on 27 depending on device and OS version (always read `contextSize`), and it has limited reasoning. It exists only on iOS, iPadOS, macOS and visionOS (not watchOS or tvOS). Design every feature so that the app still works when the model is unavailable, refuses, or fails.
 
 # Guardrails
 

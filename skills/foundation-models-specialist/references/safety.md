@@ -26,7 +26,7 @@ With guided generation, a refusal throws (`GenerationError.refusal` on SDK 26 sy
 }
 ```
 
-With plain `String` output, a refusal comes back as normal text ("Sorry, I can't help with that"). You cannot reliably detect it in code: prefer guided generation when the result feeds logic.
+With plain `String` output, a refusal comes back as normal text ("Sorry, I can't help with that"). You cannot reliably detect it with string matching: prefer guided generation when the result feeds logic, or ask a second session to classify the reply (a `@Generable` Bool "is this a refusal").
 
 ## Permissive content transformations
 

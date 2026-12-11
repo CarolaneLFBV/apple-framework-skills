@@ -45,9 +45,10 @@ Prompt quality is not a unit test. Keep a fixed set of representative inputs (in
 ## Model updates
 
 1. Follow Apple's Foundation Models updates page for new model versions.
-2. Before an OS update ships, record the current outputs for your evaluation set. The previous model is only available during the beta period.
+2. Before an OS update ships, record the current outputs for your evaluation set, and keep a test device on the previous OS so you can compare later.
 3. Run the same set on the new model and compare.
-4. If a prompt needs to change, version it instead of replacing it: one prompt per model version, chosen with `#available`, newest first.
+4. If a prompt needs to change, version it instead of replacing it: one prompt per model version, chosen with `#available`, newest first. On 27, devices also differ by model variant (AFM 3 Core vs Core Advanced) and context size: Apple notes features often work best when tuned to the model present, so select prompts and budgets per `SystemLanguageModel.default.variant` too (`Variant` is a struct: a `switch` over it needs a `default`).
+5. The Private Cloud Compute model updates at any time, for everyone, independently of the OS: its prompts cannot be pinned by OS version and need continuous evaluation.
 
 ```swift
 func recapInstructions() -> String {

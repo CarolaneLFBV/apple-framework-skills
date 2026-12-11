@@ -1,6 +1,6 @@
 # ContextOptions and reasoning
 
-**SDK Version:** iOS, iPadOS, macOS, visionOS, watchOS 27.0 and later
+**SDK Version:** iOS, iPadOS, macOS, visionOS, watchOS, tvOS 27.0 and later
 
 `ContextOptions` configures what goes into the prompt for one request. It is passed to the `respond` / `streamResponse` overloads that take `contextOptions:` (they also accept `metadata:`).
 
@@ -13,7 +13,7 @@ let response = try await session.respond(
 ```
 
 - `includeSchemaInPrompt: Bool?`: whether the schema is injected into the prompt to bias the model.
-- `reasoningLevel: ContextOptions.ReasoningLevel?`: how much reasoning the model may output before answering: `.light`, `.moderate` or `.deep`.
+- `reasoningLevel: ContextOptions.ReasoningLevel?`: how much reasoning the model may output before answering: `.light`, `.moderate`, `.deep`, or `.custom(String)` for model-specific levels (an exhaustive `switch` must handle it).
 
 ## Rules
 

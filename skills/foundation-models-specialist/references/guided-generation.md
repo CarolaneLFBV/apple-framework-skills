@@ -1,12 +1,12 @@
 # Guided generation
 
-**SDK Version:** iOS, iPadOS, macOS, visionOS 26.0 and later (watchOS 27.0)
+**SDK Version:** iOS, iPadOS, macOS, visionOS 26.0 and later
 
 `@Generable` turns a Swift type into a schema. The framework uses constrained sampling, so the model can only produce output that decodes into that type. Prefer guided generation over parsing free text whenever the result feeds code.
 
 ## Rules
 
-- **`@Generable` on structs, enums (including enums with associated values) and actors; `@Guide` only on stored properties.** Nested `@Generable` types are fine.
+- **`@Generable` on structs and enums (including enums with associated values); `@Guide` only on stored properties.** Nested `@Generable` types are fine.
 - **Supported leaf types:** `String`, `Bool`, `Int`, `Float`, `Double`, `Decimal`, arrays of supported types, and other `@Generable` types.
 - **Properties are generated in declaration order.** Put context the model needs first and conclusions last. A reasoning field placed before the answer lets the model "think" without the reasoning leaking into the answer.
 - **Names are part of the prompt.** The schema, property names included, is sent to the model. `dueDate` guides better than `d2`. Write names and descriptions in a language the model supports.
@@ -60,9 +60,16 @@ struct Recap {
 
 ```swift
 // ✅ Swift computes, the model only words it
-let change = Int(((current - previous) / previous * 100).rounded())
+guard previous > 0 else { return firstWeekRecap() }            // no comparison possible: avoid dividing by zero
+let change = Int(((current - previous) / previous * 100).rounded())   // current, previous: Double
 let prompt = "Weekly change: \(change)%. Write one encouraging sentence about it. Do not mention any other number."
-let recap = try await session.respond(to: prompt, generating: Recap.self).content
+let recap = try await session.respond(to: prompt, generating: WeeklyLine.self).content
+
+@Generable
+struct WeeklyLine {
+    @Guide(description: "One encouraging sentence, no numbers other than the given change")
+    var sentence: String
+}
 ```
 
 Small models produce plausible but wrong arithmetic. Anything shown to the person as a fact must come from code.

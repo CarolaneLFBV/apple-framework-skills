@@ -1,6 +1,6 @@
 # Error types
 
-**SDK Version:** iOS, iPadOS, macOS, visionOS 27.0 and later (also watchOS 27.0)
+**SDK Version:** iOS, iPadOS, macOS, visionOS 27.0 and later. On watchOS 27, `LanguageModelError` and `LanguageModelSession.Error` exist but `SystemLanguageModel.Error` does not.
 
 If the deployment target is below 27, the new types require availability gating, and `LanguageModelSession.GenerationError` must still be handled on 26 systems. See "Dual-SDK pattern" below.
 
@@ -37,7 +37,11 @@ Apple does not publish a case-by-case mapping. By name and documented meaning:
 - Built with **Xcode 27**, running on **27**: the new types.
 - Built with **Xcode 27**, running on **26**: `GenerationError`.
 
+The Xcode 26 case is not documented for 27 systems; handle both branches whenever the deployment target includes 26.
+
 ## Dual-SDK pattern
+
+This snippet targets iOS, iPadOS, macOS and visionOS. On watchOS and tvOS, `LanguageModelSession.GenerationError` and `SystemLanguageModel.Error` do not exist, and `LanguageModelSession.Error` does not exist on tvOS: in multiplatform targets, keep the platform guards shown below and add `watchOS 27.0, tvOS 27.0` to the availability lists.
 
 ```swift
 do {
@@ -46,42 +50,57 @@ do {
 } catch is CancellationError {
     return
 } catch {
-    if #available(iOS 27.0, macOS 27.0, visionOS 27.0, *) {
+    if #available(iOS 27.0, macOS 27.0, watchOS 27.0, tvOS 27.0, visionOS 27.0, *) {
         handle27(error)
     } else {
+        #if !os(watchOS) && !os(tvOS)
         handle26(error)
+        #endif
     }
 }
 
-@available(iOS 27.0, macOS 27.0, visionOS 27.0, *)
+@available(iOS 27.0, macOS 27.0, watchOS 27.0, tvOS 27.0, visionOS 27.0, *)
 func handle27(_ error: any Error) {
     switch error {
     case LanguageModelError.contextSizeExceeded:
         restartWithCondensedTranscript()
-    case LanguageModelError.guardrailViolation, LanguageModelError.refusal:
+    case LanguageModelError.guardrailViolation:
         showCannotHelpMessage()
+    #if !os(tvOS)
+    case LanguageModelError.refusal(let refusal):
+        showRefusal(refusal)                 // show refusal.explanation (see the specialist skill, safety.md)
+    #else
+    case LanguageModelError.refusal:
+        showCannotHelpMessage()              // LanguageModelError.Refusal is not available on tvOS
+    #endif
     case LanguageModelError.unsupportedLanguageOrLocale:
         showUnsupportedLanguage()
     case LanguageModelError.rateLimited, LanguageModelError.timeout:
         showTryAgainLater()
+    #if !os(watchOS) && !os(tvOS)
     case SystemLanguageModel.Error.assetsUnavailable:
         showTemporarilyUnavailable()
+    #endif
+    #if !os(tvOS)
     case LanguageModelSession.Error.concurrentRequests,
          LanguageModelSession.Error.transcriptMutationWhileResponding:
         assertionFailure("Session misuse: \(error)")
         showFallback()
+    #endif
     default:
         showFallback()
     }
 }
 
+#if !os(watchOS) && !os(tvOS)
 // Not marked @available(iOS 27): referencing the deprecated type here avoids
 // deprecation warnings that appear inside 27-only scopes.
 func handle26(_ error: any Error) {
     guard let error = error as? LanguageModelSession.GenerationError else { return showFallback() }
     switch error {
     case .exceededContextWindowSize: restartWithCondensedTranscript()
-    case .guardrailViolation, .refusal: showCannotHelpMessage()
+    case .guardrailViolation: showCannotHelpMessage()
+    case .refusal(let refusal, _): showRefusal(refusal)   // a second showRefusal overload taking GenerationError.Refusal
     case .unsupportedLanguageOrLocale: showUnsupportedLanguage()
     case .rateLimited: showTryAgainLater()
     case .assetsUnavailable: showTemporarilyUnavailable()
@@ -91,6 +110,7 @@ func handle26(_ error: any Error) {
     default: showFallback()
     }
 }
+#endif
 ```
 
 ## Trap: migrating the catch blocks in place
@@ -107,4 +127,4 @@ Keep the `GenerationError` path until the deployment target is 27.
 
 ## Errors you can construct in tests
 
-Cases carry payload structs with public initializers, for example `LanguageModelError.Timeout(debugDescription:)` or `LanguageModelError.RateLimited(resetDate:debugDescription:)`. Fakes in tests can therefore throw real framework errors, and tests can check that each one reaches the right UI.
+Cases carry payload structs with public initializers, for example `LanguageModelError.Timeout(debugDescription: "…", metadata: [:])`, `LanguageModelError.RateLimited(resetDate: nil, debugDescription: "…", metadata: [:])` or `LanguageModelError.Refusal(explanation:debugDescription:metadata:)`. Fakes in tests can therefore throw real framework errors, and tests can check that each one reaches the right UI.

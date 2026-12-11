@@ -39,4 +39,4 @@ When the schema and instructions are in English and the data is in another langu
 
 ## Localizing prompts
 
-Do not translate prompts with the app's String Catalog by default: one well-tested English prompt plus the locale phrase and the output-language instruction is easier to maintain than a prompt per language. Translate a prompt only when testing shows the English version fails for a language.
+Start with one well-tested English prompt plus the locale phrase and the output-language instruction: it is easier to maintain. Apple notes that translating prompts into the person's language can help the model respond more reliably in that language; translate (for example in a String Catalog table) for the languages where testing shows the English prompt is not reliable enough.
