@@ -12,8 +12,14 @@ They work with any agent that supports the [Agent Skills](https://agentskills.io
 | --- | --- |
 | [`foundation-models-specialist`](skills/foundation-models-specialist) | Foundation Models best practices that do not depend on the OS version: availability, sessions and prompts, guided generation, errors, context window, tool calling, streaming, safety, locales, testing and model updates (iOS/macOS/visionOS 26+) |
 | [`foundation-models-whats-new-27`](skills/foundation-models-whats-new-27) | What changed in the 2026 releases: new error types, Private Cloud Compute, the `LanguageModel` protocol and capabilities, `ContextOptions` and reasoning, image prompts, dynamic profiles, model and platform changes |
+| [`swiftdata-specialist`](skills/swiftdata-specialist) | SwiftData best practices (iOS 17+): models, containers and contexts, queries and predicates, concurrency, migrations, CloudKit sync, persistent history, inheritance, testing and previews |
+| [`swiftdata-whats-new-27`](skills/swiftdata-whats-new-27) | SwiftData in the 2026 releases: sectioned queries, `@Attribute(.codable)`, `ResultsObserver`, `HistoryObserver` |
 
-The two skills point to each other: the specialist handles version-independent questions, the whats-new skill handles SDK 27 APIs and migrations. Next year, `foundation-models-whats-new-28` can be added without touching the specialist.
+Each framework has two skills that point to each other: the specialist handles version-independent questions, the whats-new skill handles the latest SDK's APIs and migrations. Next year, `<framework>-whats-new-28` can be added without touching the specialist.
+
+### Already covered by Apple
+
+Xcode 27 ships official skills for SwiftUI, App Intents, document-based SwiftUI apps, accessibility (VoiceOver, Dynamic Type, contrast), String Catalog translation, Swift Testing migration, `xctrace`, app resizability, Xcode security settings and C bounds safety. This repository does not duplicate them. Export them from Xcode with `xcrun agent skills export --output-dir <folder>`, or as a Claude plugin with `xcrun agent plugin path --plugin-format claude`.
 
 ## Install
 
