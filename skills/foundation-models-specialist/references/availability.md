@@ -2,7 +2,7 @@
 
 **SDK Version:** iOS, iPadOS, macOS, visionOS 26.0 and later
 
-The on-device model exists only on Apple Intelligence devices, can be turned off on SDK 26 systems, and downloads its assets after an OS update. Availability is a runtime state, not a device constant: check it every time you decide whether to show an intelligence feature.
+The on-device model exists only on Apple Intelligence devices running iOS, iPadOS, macOS or visionOS (there is no on-device model on watchOS or tvOS), can be turned off on SDK 26 systems, and downloads its assets after an OS update. Availability is a runtime state, not a device constant: check it every time you decide whether to show an intelligence feature.
 
 ## Rules
 
@@ -17,8 +17,8 @@ The on-device model exists only on Apple Intelligence devices, can be turned off
 | `availability` | Cause | What the app shows |
 | --- | --- | --- |
 | `.available` | Ready | The feature |
-| `.unavailable(.deviceNotEligible)` | Hardware does not support Apple Intelligence. Permanent on this device. | The non-AI version of the feature, without mentioning AI |
-| `.unavailable(.appleIntelligenceNotEnabled)` | The person turned Apple Intelligence off (SDK 26 systems). | An explanation and a path to Settings |
+| `.unavailable(.deviceNotEligible)` | Apple Intelligence is not available on this device right now (hardware, but also settings, storage, region or language can cause it) | The non-AI version of the feature. Do not promise a fix: the person may be able to resolve it in Settings or by freeing storage |
+| `.unavailable(.appleIntelligenceNotEnabled)` | The person turned Apple Intelligence off (SDK 26 systems). | An explanation with instructions to turn it on in Settings (there is no public deep link to that pane) |
 | `.unavailable(.modelNotReady)` | Assets are downloading or preparing. Resolves on its own. | "Temporarily unavailable, try again later" |
 | `@unknown default` | Future reasons | Treat as temporarily unavailable |
 

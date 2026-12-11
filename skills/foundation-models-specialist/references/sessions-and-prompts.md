@@ -70,5 +70,5 @@ Note:
 ## GenerationOptions
 
 - `temperature`: higher is more varied. Leave unset unless output is too repetitive or too random.
-- Greedy sampling (`SamplingMode.greedy`) always picks the most likely token: use it for classification and any output that must be reproducible. Pass it with the label your SDK declares (`sampling:` in SDK 26; SDK 27 deprecates it in favor of `samplingMode:`).
+- Greedy sampling (`SamplingMode.greedy`) always picks the most likely token: use it for classification and any output that must be reproducible. With Xcode 27, pass it as `samplingMode:` everywhere: the initializer is back-deployed to 26.0, so it needs no availability check. Use `sampling:` only when building with Xcode 26.
 - `maximumResponseTokens`: only to stop runaway verbosity. It cuts the response mid-sentence; ask for brevity in the prompt or constrain with `@Guide` instead.

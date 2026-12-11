@@ -1,12 +1,12 @@
 # The LanguageModel protocol and capabilities
 
-**SDK Version:** iOS, iPadOS, macOS, visionOS, watchOS 27.0 and later
+**SDK Version:** iOS, iPadOS, macOS, visionOS, watchOS, tvOS 27.0 and later (`SystemLanguageModel` itself: not on watchOS or tvOS)
 
 In SDK 27, `LanguageModelSession` takes any model that conforms to `LanguageModel`: `SystemLanguageModel` (on-device), `PrivateCloudComputeLanguageModel` (server), or a custom provider. Code written against the session stays the same; what changes per model is what it can do.
 
 ## Capabilities
 
-`capabilities` (a `LanguageModelCapabilities`) lists what a model supports. Documented values include `.guidedGeneration`, `.toolCalling` and `.reasoning`.
+`capabilities` (a `LanguageModelCapabilities`) lists what a model supports. Documented values include `.guidedGeneration`, `.toolCalling`, `.reasoning` and `.vision` (image inputs in prompts).
 
 ```swift
 func makeSession(model: some LanguageModel, instructions: String) throws -> LanguageModelSession {
@@ -20,12 +20,13 @@ func makeSession(model: some LanguageModel, instructions: String) throws -> Lang
 ## Rules
 
 - **Check capabilities before using a feature that depends on them.** Sending a `@Generable` request, tools or a reasoning level to a model without that capability throws `LanguageModelError.unsupportedCapability`.
-- **Read `contextSize` from the model in use.** Each model has its own window (on-device 4K, PCC 32K, custom providers vary). Size prompts per model, not with a global constant.
+- **`contextSize` is not part of the `LanguageModel` protocol.** It exists on the concrete `SystemLanguageModel` (4K to 8K on 27, depending on device and OS version) and `PrivateCloudComputeLanguageModel` (32K). Code written against `some LanguageModel` cannot read it: have your router or factory return the model together with its context size, and size prompts per model.
+- **Check data support for custom models.** The protocol's `supportsDataAttachmentType(_:)` (`async throws`) tells you whether a model accepts a kind of attachment (images, for example) before you send one.
 - **Write model-agnostic code against `some LanguageModel`.** Keep model choice in one place (a router or factory) so features do not branch on the concrete type.
 
 ## Variants of the on-device model
 
-`SystemLanguageModel.default.variant` identifies the on-device model on 27 systems: `.core3` (AFM 3 Core) or `.coreAdvanced3` (AFM 3 Core Advanced), with a `displayName`. Each device has one on-device model; the app cannot choose it. Use the variant for logging, analytics and evaluation, not to enable features: check `capabilities` and `contextSize` instead.
+`SystemLanguageModel.default.variant` identifies the on-device model on 27 systems: `.core3` (AFM 3 Core) or `.coreAdvanced3` (AFM 3 Core Advanced), with a `displayName`. Each device has one on-device model; the app cannot choose it. Check `capabilities` and `contextSize` to enable features. Apple notes that features often work best when tuned to the model present, so selecting prompts and budgets per variant is legitimate; `Variant` is a struct, so a `switch` over it needs a `default` branch.
 
 ## Custom providers
 

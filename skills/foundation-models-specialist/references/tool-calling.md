@@ -40,6 +40,7 @@ let session = LanguageModelSession(
 
 - **Short `name` and `description`.** They are sent with every request and count toward the context window.
 - **Three to five tools per request at most.** More tools means more tokens and worse tool choice. Give each feature its own session with only its tools.
+- **Tools are `Sendable`.** The `Tool` protocol requires it: every stored property (the `store` above) must be `Sendable` under Swift 6.
 - **`call` must be safe to run concurrently.** The model can call the same tool several times in parallel, or several tools at once. Protect shared state (actor, or `Sendable` immutable data).
 - **Return compact text.** The output goes back into the context window. Return only the fields the model needs, already formatted.
 - **Soft failures as text, hard failures as errors.** If the data is just missing, return a short string such as "No events on that day." so the model can continue. Throw only when the whole request should fail.
@@ -54,7 +55,7 @@ do {
     let answer = try await session.respond(to: "What's on my schedule tomorrow?")
     show(answer.content)
 } catch let error as LanguageModelSession.ToolCallError {
-    logger.error("Tool \(error.tool.name) failed: \(error.underlyingError)")
+    logger.error("Tool \(error.tool.name) failed: \(String(describing: error.underlyingError), privacy: .public)")
     showFallback()
 }
 ```
