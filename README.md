@@ -80,6 +80,16 @@ Xcode 27 ships official skills for SwiftUI, App Intents, document-based SwiftUI 
 
 ## Install
 
+**Xcode 27:** open Settings > Intelligence > Plug-ins, click Add Plug-in, choose Add from URL, and enter `https://github.com/CarolaneLFBV/apple-framework-skills`. The skills reach the agents you run in Xcode (Claude Agent, Codex), not Xcode's built-in chat.
+
+**Claude Code, as a plugin:**
+
+```sh
+/plugin install apple-framework-skills --marketplace CarolaneLFBV/apple-framework-skills
+```
+
+### Manual install
+
 Skills are grouped by section in this repository (`skills/<section>/<skill>`), but agents expect each skill directly in their skills directory, with no section folder. Copy the skill folders, not the section folders.
 
 **Claude Code, for all projects:**

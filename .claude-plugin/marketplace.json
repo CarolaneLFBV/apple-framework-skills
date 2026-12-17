@@ -1,0 +1,13 @@
+{
+  "name": "apple-framework-skills",
+  "owner": {
+    "name": "Carolane Lefebvre"
+  },
+  "plugins": [
+    {
+      "name": "apple-framework-skills",
+      "source": "./",
+      "description": "Agent skills for Apple frameworks in the Xcode 27 SDK that Apple's own Xcode skills don't cover: AI, data and sync, monetization and system, sensors and media, security and identity, UI."
+    }
+  ]
+}
