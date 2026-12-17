@@ -1,0 +1,11 @@
+{
+  "must": [
+    {"pattern": "webAuthenticationSession|ASWebAuthenticationSession", "why": "uses a web authentication session"},
+    {"pattern": "code_challenge", "why": "uses PKCE"},
+    {"pattern": "\"state\"", "why": "sends and checks state"},
+    {"pattern": "\\.https\\(\\s*host", "why": "uses an https callback (associated domains) rather than a custom scheme"}
+  ],
+  "must_not": [
+    {"pattern": "WKWebView", "why": "embedded web views must not be used for sign-in"}
+  ]
+}

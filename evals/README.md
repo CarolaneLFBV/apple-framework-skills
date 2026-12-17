@@ -14,6 +14,10 @@ A run passes when it builds and every check passes. Agents vary from run to run,
 | --- | --- | --- |
 | `appkit-whats-new-27` | `appkit-whats-new-27`, `appkit-specialist` | 8: refresh controller, custom gesture recognizer, modifier keys in actions, control tracking events, image-only menu items, segmented control as tabs, table row dragging, pasteboard detection |
 
+## Evals also test the skills
+
+A reference solution that doesn't build means the skill told agents to write wrong code. The `authentication-services-specialist` suite caught one that two expert reviews had missed: the skill gave `ASCredentialDataManager.save(password:for:title:anchor:)` the availability of its class, but the method doesn't exist in native macOS apps (only iOS, iPadOS, Mac Catalyst and visionOS). The reference failed with "'save(password:for:title:anchor:)' is unavailable in macOS", and the skill now says to exclude it with `#if` on native macOS.
+
 ## Running
 
 Requirements: macOS with Xcode 27, Python 3, and the [Claude Code](https://claude.com/claude-code) CLI, signed in.

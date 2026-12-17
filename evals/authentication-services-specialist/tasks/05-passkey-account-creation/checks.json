@@ -1,0 +1,9 @@
+{
+  "must": [
+    {"pattern": "ASAuthorizationAccountCreationProvider", "why": "uses the one-step account creation API (26)"},
+    {"pattern": "credentialRegistration", "why": "sends the passkey registration from the account creation credential"},
+    {"pattern": "preferSignInWithApple[\\s\\S]{0,300}signInWithApple\\(\\)", "why": "routes .preferSignInWithApple to Sign in with Apple to avoid a duplicate account"},
+    {"pattern": "showSignUpForm\\(\\)", "why": "falls back to the classic form"}
+  ],
+  "must_not": []
+}

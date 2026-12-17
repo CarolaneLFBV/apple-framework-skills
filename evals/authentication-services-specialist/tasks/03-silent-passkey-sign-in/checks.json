@@ -1,0 +1,9 @@
+{
+  "must": [
+    {"pattern": "preferImmediatelyAvailableCredentials", "why": "silent attempt without system UI"},
+    {"pattern": "didCompleteWithError", "why": "handles the failure path"}
+  ],
+  "must_not": [
+    {"pattern": "case\\s+\\.canceled\\s*:\\s*(return|break)\\b|\\.canceled\\s*\\{\\s*return\\s*\\}|\\.canceled\\s*\\)?\\s*\\{\\s*return", "why": "treats .canceled as nothing to do, but with preferImmediatelyAvailableCredentials it also means no passkey: the sign-in screen must appear"}
+  ]
+}

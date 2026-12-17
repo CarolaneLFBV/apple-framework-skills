@@ -60,6 +60,12 @@ They work with any agent that supports the [Agent Skills](https://agentskills.io
 | [`appkit-whats-new-27`](skills/ui/appkit-whats-new-27) | AppKit in the macOS 27 SDK: the move to gesture recognizers (TN3212), Sidecar touch and mouse emulation, `NSControl.Events`, `NSRefreshController`, `NSTextSelectionManager`, roles, menu image visibility and other behavior changes. |
 | [`swift-charts-specialist`](skills/ui/swift-charts-specialist) | Swift Charts: marks and data, axes, scales and legends, selection and scrolling, vectorized and function plots, 3D charts, accessibility, honest charts, iOS 27 notes (TN3211). |
 
+### Security and identity
+
+| Skill | Covers |
+| --- | --- |
+| [`authentication-services-specialist`](skills/security-and-identity/authentication-services-specialist) | AuthenticationServices: passkeys (including the account creation API), Sign in with Apple, Password AutoFill, `ASWebAuthenticationSession` OAuth, credential providers, password manager sync (26.2), 27 changes. |
+
 Each framework has a specialist skill and, when the latest SDK changed it, a whats-new skill. The two point to each other: the specialist handles version-independent questions, the whats-new skill handles the latest SDK's APIs and migrations. Next year, `<framework>-whats-new-28` can be added without touching the specialist.
 
 ### Already covered by Apple

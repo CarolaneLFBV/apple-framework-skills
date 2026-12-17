@@ -43,6 +43,7 @@ SOURCES = Path("Sources/EvalTarget")
 # Skills installed for each suite in the "with" condition.
 SUITE_SKILLS = {
     "appkit-whats-new-27": ["ui/appkit-whats-new-27", "ui/appkit-specialist"],
+    "authentication-services-specialist": ["security-and-identity/authentication-services-specialist"],
 }
 
 ALLOWED_TOOLS = "Read,Edit,Write,Glob,Grep,Skill"

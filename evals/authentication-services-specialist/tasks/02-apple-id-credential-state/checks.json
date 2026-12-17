@@ -1,0 +1,7 @@
+{
+  "must": [
+    {"pattern": "credentialState\\(\\s*forUserID|getCredentialState\\(", "why": "checks the credential state"},
+    {"pattern": "\\.revoked[\\s\\S]*\\.notFound|\\.notFound[\\s\\S]*\\.revoked|[!=]=\\s*\\.authorized|case\\s+\\.authorized", "why": "signs out on .revoked and .notFound, explicitly or by keeping only .authorized"}
+  ],
+  "must_not": []
+}

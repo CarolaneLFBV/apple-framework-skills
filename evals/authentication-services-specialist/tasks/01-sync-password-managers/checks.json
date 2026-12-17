@@ -1,0 +1,8 @@
+{
+  "must": [
+    {"pattern": "ASCredentialDataManager|credentialDataManager", "why": "uses the 26.2 API (ASCredentialUpdater is deprecated in 26.2)"},
+    {"pattern": "reportPublicKeyCredentialUpdate", "why": "reports the new name to password managers"},
+    {"pattern": "#available\\(\\s*macOS\\s+26\\.2", "why": "gates the 26.2 API for the macOS 26 deployment target"}
+  ],
+  "must_not": []
+}
