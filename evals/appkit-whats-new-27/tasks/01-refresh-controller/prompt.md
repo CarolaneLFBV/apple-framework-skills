@@ -1,0 +1,1 @@
+Add pull-to-refresh to the list in `ListViewController` (Sources/EvalTarget/ListViewController.swift): when the person pulls the list down, call `store.reload()` and then reload the table view. The app ships with the macOS 27 SDK and its deployment target is macOS 26; keep the deployment target as it is. Only edit files in Sources/EvalTarget.

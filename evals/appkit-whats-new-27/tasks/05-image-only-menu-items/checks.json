@@ -1,0 +1,7 @@
+{
+  "must": [
+    {"pattern": "preferredImageVisibility\\s*=\\s*\\.visible", "why": "the 27 SDK hides images of items with an empty title"},
+    {"pattern": "systemSymbolName", "why": "uses SF Symbols"}
+  ],
+  "must_not": []
+}

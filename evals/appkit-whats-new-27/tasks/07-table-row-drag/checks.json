@@ -1,0 +1,8 @@
+{
+  "must": [
+    {"pattern": "pasteboardWriterForRow", "why": "starts drags through the data source"}
+  ],
+  "must_not": [
+    {"pattern": "override\\s+func\\s+mouse(Down|Dragged|Up)\\s*\\(", "why": "mouse overrides in a table subclass force the tracking-loop fallback"}
+  ]
+}

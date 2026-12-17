@@ -1,0 +1,11 @@
+{
+  "must": [
+    {"pattern": "override\\s+func\\s+location\\(\\s*in", "why": "overrides location(in:) (the 27 base implementation returns NSZeroPoint)"},
+    {"pattern": "override\\s+func\\s+reset\\(\\)", "why": "overrides reset() to clear cached state"},
+    {"pattern": "super\\.reset\\(\\)", "why": "calls super.reset()"},
+    {"pattern": "touchesCancelled|mouseCancelled", "why": "handles cancellation of the input"},
+    {"pattern": "\\.cancelled", "why": "moves to or handles the cancelled state"},
+    {"pattern": "touches(Began|Moved|Ended)", "why": "receives Sidecar touches"}
+  ],
+  "must_not": []
+}

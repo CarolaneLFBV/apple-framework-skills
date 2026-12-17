@@ -66,6 +66,11 @@ Each framework has a specialist skill and, when the latest SDK changed it, a wha
 
 Xcode 27 ships official skills for SwiftUI, App Intents, document-based SwiftUI apps, accessibility (VoiceOver, Dynamic Type, contrast), String Catalog translation, Swift Testing migration, `xctrace`, app resizability, Xcode security settings and C bounds safety. This repository does not duplicate them. Export them from Xcode with `xcrun agent skills export --output-dir <folder>`, or as a Claude plugin with `xcrun agent plugin path --plugin-format claude`.
 
+
+## Evals
+
+[`evals/`](evals) checks that a skill changes what an agent writes: the same tasks run with and without the skills, and each result is built with Xcode 27 and checked for known pitfalls. On the AppKit 27 suite, agents passed 24/24 runs with the skills and 9/24 without ([results](evals/appkit-whats-new-27/results-2026-12-16.md)).
+
 ## Install
 
 Skills are grouped by section in this repository (`skills/<section>/<skill>`), but agents expect each skill directly in their skills directory, with no section folder. Copy the skill folders, not the section folders.

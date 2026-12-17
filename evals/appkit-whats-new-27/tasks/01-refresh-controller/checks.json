@@ -1,0 +1,11 @@
+{
+  "must": [
+    {"pattern": "NSRefreshController", "why": "uses the macOS 27 refresh controller"},
+    {"pattern": "refreshController\\s*=", "why": "attaches it to the scroll view"},
+    {"pattern": "#available\\(\\s*macOS\\s+27", "why": "gates the setup for the macOS 26 deployment target"},
+    {"pattern": "endRefreshing\\(\\)", "why": "ends refreshing when the reload finishes"}
+  ],
+  "must_not": [
+    {"pattern": "UIRefreshControl|NSRefreshControl\\b", "why": "invented or UIKit type"}
+  ]
+}

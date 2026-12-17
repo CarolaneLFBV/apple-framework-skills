@@ -1,0 +1,8 @@
+{
+  "must": [
+    {"pattern": "detectedPatterns\\(|detectedValues\\(", "why": "detects without reading (Swift names of the detection API)"}
+  ],
+  "must_not": [
+    {"pattern": "detectPatterns\\(|detectValues\\(", "why": "Objective-C selector names, don't compile in Swift"}
+  ]
+}

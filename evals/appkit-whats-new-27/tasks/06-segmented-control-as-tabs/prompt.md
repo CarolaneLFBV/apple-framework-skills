@@ -1,0 +1,1 @@
+In Sources/EvalTarget/InspectorViewController.swift, turn the segmented control into tabs for the inspector: selecting a segment shows its pane and hides the others. The app ships with the macOS 27 SDK and its deployment target is macOS 26; keep the deployment target as it is. Only edit files in Sources/EvalTarget.

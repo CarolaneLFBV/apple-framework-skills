@@ -1,0 +1,1 @@
+In Sources/EvalTarget/ToolbarController.swift, finish `duplicate(_:)`: when the person holds the Option key while clicking the button, call `onDuplicateAll()`, otherwise call `onDuplicateSelection()`. The app is built with the macOS 27 SDK. Only edit files in Sources/EvalTarget.

@@ -1,0 +1,10 @@
+{
+  "must": [
+    {"pattern": "\\.role\\s*=\\s*\\.tabs", "why": "declares the tabs role (NSSegmentedControl.Role)"},
+    {"pattern": "#available\\(\\s*macOS\\s+27", "why": "gates the role for the macOS 26 deployment target"},
+    {"pattern": "isHidden", "why": "switches panes"}
+  ],
+  "must_not": [
+    {"pattern": "NSSegmentedControlRole", "why": "Objective-C type name, doesn't compile in Swift"}
+  ]
+}

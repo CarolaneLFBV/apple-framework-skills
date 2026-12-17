@@ -1,0 +1,9 @@
+{
+  "must": [
+    {"pattern": "NSEvent\\.modifierFlags", "why": "reads modifier state at query time"},
+    {"pattern": "\\.option", "why": "checks the Option key"}
+  ],
+  "must_not": [
+    {"pattern": "currentEvent", "why": "NSApp.currentEvent isn't the triggering event with gesture recognizer timing"}
+  ]
+}

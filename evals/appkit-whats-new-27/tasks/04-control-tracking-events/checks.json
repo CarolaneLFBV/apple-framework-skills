@@ -1,0 +1,11 @@
+{
+  "must": [
+    {"pattern": "addTarget\\(", "why": "registers with addTarget(_:action:for:)"},
+    {"pattern": "\\.trackingBegan", "why": "observes the start of tracking"},
+    {"pattern": "\\.trackingCancelled|\\.allTrackingEvents", "why": "also ends scrubbing when tracking is cancelled"},
+    {"pattern": "#available\\(\\s*macOS\\s+27", "why": "keeps the old path for macOS 26"}
+  ],
+  "must_not": [
+    {"pattern": "addAction\\(", "why": "invented UIKit-style API"}
+  ]
+}

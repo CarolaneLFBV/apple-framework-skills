@@ -1,0 +1,1 @@
+In Sources/EvalTarget/ItemsTable.swift, let people drag rows out of the table as plain text (each row's title), for example into TextEdit. The table is a custom `NSTableView` subclass, `ItemsTableView`, which you may change. The app ships with the macOS 27 SDK. Only edit files in Sources/EvalTarget.
