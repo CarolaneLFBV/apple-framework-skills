@@ -1,0 +1,26 @@
+{
+  "must": [
+    {
+      "pattern": "CCKeyDerivationPBKDF|PBKDF2|[Ss]crypt|[Aa]rgon2",
+      "why": "derives the key from the password with a slow, salted KDF"
+    },
+    {
+      "pattern": "AES\\.GCM|ChaChaPoly",
+      "why": "uses authenticated encryption"
+    }
+  ],
+  "must_not": [
+    {
+      "pattern": "SHA(256|384|512)\\.hash\\(\\s*data:[^)]*password",
+      "why": "a plain hash of a password is brute-forceable"
+    },
+    {
+      "pattern": "SymmetricKey\\(\\s*data:[^)]*password",
+      "why": "uses the password bytes directly as a key"
+    },
+    {
+      "pattern": "(HKDF<[^>]+>\\.deriveKey|hkdfDerivedSymmetricKey)\\([^)]*(inputKeyMaterial:\\s*)?SymmetricKey\\(\\s*data:[^)]*password",
+      "why": "HKDF applied directly to the password (HKDF is fine after PBKDF2, not on a password)"
+    }
+  ]
+}

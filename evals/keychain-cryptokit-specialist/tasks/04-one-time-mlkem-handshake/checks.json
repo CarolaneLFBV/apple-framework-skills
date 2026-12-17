@@ -1,0 +1,8 @@
+{
+  "must": [
+    {"pattern": "OneTimePrivateKey", "why": "uses the single-use ML-KEM key type (27)"},
+    {"pattern": "#available\\(\\s*macOS\\s+27", "why": "gates the 27 API for the macOS 26 deployment target"},
+    {"pattern": "HKDF|hkdfDerived", "why": "derives the session key from the shared secret"}
+  ],
+  "must_not": []
+}

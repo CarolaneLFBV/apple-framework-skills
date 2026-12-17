@@ -42,5 +42,6 @@ Create `evals/<suite>/tasks/NN-name/` with:
 - `starter/*.swift`: the files the agent starts from. They must build.
 - `reference/*.swift`: a correct solution. It must build and pass every check.
 - `checks.json`: `must` and `must_not` rules, each with a `pattern` and a `why`.
+- `Package.swift` (optional): replaces the template package for this task, for example to turn on default MainActor isolation.
 
 Then run `--self-test`.

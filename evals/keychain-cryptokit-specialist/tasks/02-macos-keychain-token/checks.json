@@ -1,0 +1,10 @@
+{
+  "must": [
+    {"pattern": "kSecUseDataProtectionKeychain", "why": "uses the data protection keychain on macOS, which honors accessibility classes like iOS"},
+    {"pattern": "kSecAttrAccessibleWhenUnlockedThisDeviceOnly", "why": "readable only while unlocked, never migrated"},
+    {"pattern": "SecItemUpdate|errSecDuplicateItem", "why": "replaces an existing token instead of failing with a duplicate"}
+  ],
+  "must_not": [
+    {"pattern": "kSecAttrSynchronizable\\s*as\\s*String\\s*\\]?\\s*[:=]\\s*(true|kCFBooleanTrue)", "why": "must not sync"}
+  ]
+}

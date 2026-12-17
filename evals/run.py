@@ -44,6 +44,7 @@ SOURCES = Path("Sources/EvalTarget")
 SUITE_SKILLS = {
     "appkit-whats-new-27": ["ui/appkit-whats-new-27", "ui/appkit-specialist"],
     "authentication-services-specialist": ["security-and-identity/authentication-services-specialist"],
+    "keychain-cryptokit-specialist": ["security-and-identity/keychain-cryptokit-specialist"],
 }
 
 ALLOWED_TOOLS = "Read,Edit,Write,Glob,Grep,Skill"
@@ -90,6 +91,8 @@ def build(workdir: Path, timeout: int) -> dict:
 def make_workdir(task: Path, sources_from: str) -> Path:
     workdir = Path(tempfile.mkdtemp(prefix=f"eval-{task.name}-"))
     shutil.copytree(TEMPLATE, workdir, dirs_exist_ok=True)
+    if (task / "Package.swift").exists():  # a task can override the package (for example default isolation)
+        shutil.copy(task / "Package.swift", workdir / "Package.swift")
     (workdir / SOURCES).mkdir(parents=True, exist_ok=True)
     for f in (task / sources_from).glob("*.swift"):
         shutil.copy(f, workdir / SOURCES / f.name)

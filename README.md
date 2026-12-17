@@ -65,6 +65,7 @@ They work with any agent that supports the [Agent Skills](https://agentskills.io
 | Skill | Covers |
 | --- | --- |
 | [`authentication-services-specialist`](skills/security-and-identity/authentication-services-specialist) | AuthenticationServices: passkeys (including the account creation API), Sign in with Apple, Password AutoFill, `ASWebAuthenticationSession` OAuth, credential providers, password manager sync (26.2), 27 changes. |
+| [`keychain-cryptokit-specialist`](skills/security-and-identity/keychain-cryptokit-specialist) | Keychain Services, CryptoKit and LocalAuthentication: keychain queries and accessibility, macOS data protection keychain, biometric access control, encryption, key agreement, Secure Enclave keys, quantum-secure ML-KEM/ML-DSA/X-Wing (26), one-time ML-KEM keys (27). |
 
 Each framework has a specialist skill and, when the latest SDK changed it, a whats-new skill. The two point to each other: the specialist handles version-independent questions, the whats-new skill handles the latest SDK's APIs and migrations. Next year, `<framework>-whats-new-28` can be added without touching the specialist.
 

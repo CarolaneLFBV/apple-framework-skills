@@ -1,0 +1,7 @@
+{
+  "must": [
+    {"pattern": "SecItemCopyMatching", "why": "reads the protected item"},
+    {"pattern": "@concurrent|Task\\.detached|DispatchQueue\\.global|\\bactor\\s+\\w+|withCheckedThrowingContinuation[\\s\\S]*DispatchQueue", "why": "runs the blocking keychain read off the main actor (default MainActor isolation)"}
+  ],
+  "must_not": []
+}
